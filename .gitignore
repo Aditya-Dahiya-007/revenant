@@ -1,0 +1,24 @@
+# --- Real evidence / recovered personal data (NEVER commit) ---
+/cases/
+# the kit's own output folder, including any real cases captured during testing
+/dist/Revenant_USB/cases/*
+!/dist/Revenant_USB/cases/README.txt
+
+# --- Build artifacts & distributables (rebuildable; large binaries) ---
+/build/
+/dist/
+*.zip
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- OS / editor cruft ---
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

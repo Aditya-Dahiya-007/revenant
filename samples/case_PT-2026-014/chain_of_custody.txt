@@ -1,0 +1,63 @@
+CHAIN OF CUSTODY / ACQUISITION LOG  (Revenant 1.0.0)
+================================================================
+Case ID        : PT-2026-014
+Examiner       : Adaj
+Browser        : Google Chrome
+Profile        : /private/tmp/claude-501/-Users-dahiya-Desktop-Claude/ddb9476b-7a5e-4d26-9ee3-d176c93de0ed/scratchpad/sus1/chrome-user-data/Default
+Disk cache     : /private/tmp/claude-501/-Users-dahiya-Desktop-Claude/ddb9476b-7a5e-4d26-9ee3-d176c93de0ed/scratchpad/sus1/chrome-user-data/Default/Cache/Cache_Data
+Host / OS      : MacBookAir / Darwin 27.0.0
+Started (UTC)  : 2026-11-29T13:29:27.082587+00:00
+Finished (UTC) : 2026-11-29T13:29:27.102684+00:00
+Browser running: False
+Files copied   : 42 (verified 42, sources unchanged 42)
+Notes          : Operation Paper Trail simulation (delete-entries)
+
+Method: raw read-only byte copy. Sources were never opened with SQLite.
+
+SHA-256 manifest:
+  [OK] 97546ed140fb8103c2d1fd8e7587dbb1ffb73a7dd62d0fc221bbb7d78c3e6a3a  profile/History  (212992 bytes)
+  [OK] e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  profile/History-journal  (0 bytes)
+  [OK] 9317a4120de3d7fbb1c3692a784ac61cd046d78351706f38b98b4966a721e8ad  profile/Favicons  (20480 bytes)
+  [OK] e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  profile/Favicons-journal  (0 bytes)
+  [OK] f377ae441e5ebc6016b8983be062cea4445a9d6434046bc6be3c7e249373d4b0  profile/Top Sites  (20480 bytes)
+  [OK] e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  profile/Top Sites-journal  (0 bytes)
+  [OK] adf2190ce23217472d6c81cc99fb6e8fff5fc639ef7f06cc58efab4fa18ae230  profile/Shortcuts  (20480 bytes)
+  [OK] e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  profile/Shortcuts-journal  (0 bytes)
+  [OK] 45512641ac2f33b477eeb31ad86175dc3e125dec88f1db831764e35d5fa8af9b  profile/Network Action Predictor  (53248 bytes)
+  [OK] e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  profile/Network Action Predictor-journal  (0 bytes)
+  [OK] 0832e42b3cc4b48888f8af528e4295c564879f4893fef497906c6ae63e45a85e  profile/Preferences  (8444 bytes)
+  [OK] 3231f41057d66da02eb26a617207fa90e15c7bfe082827143563415a027fd0b5  profile/Sessions/Session_13440432469338130  (31076 bytes)
+  [OK] 87efb1c0f1beec388d5c4c0b5f3697b8bfe54f8c0dc0f89fec4345919625486c  profile/Sessions/Session_13440432488713135  (7264 bytes)
+  [OK] 81e34cc5c0f46d04844f16b0c27f29824577bf3bbaa1e3e19da0f86b4c0329fa  profile/Sessions/Tabs_13440432490723620  (5970 bytes)
+  [OK] 30843bb30f5d94752c9264cf5d92d5039262dcf7519f58bc07a477f328b9346c  profile/Sessions_Encrypted/Session_13440432469339184  (32028 bytes)
+  [OK] 46efb8c22330e92bca4abcb2e7396ce8cd45e8c122dec7bf9ff340522e0543c5  profile/Sessions_Encrypted/Session_13440432488713394  (7556 bytes)
+  [OK] 2c096298ebc5dffa0b9abd2b77f5e42f01070fbe88aa7ca9df292ccfc9966ccb  profile/Sessions_Encrypted/Tabs_13440432490724100  (6262 bytes)
+  [OK] e8e656ec37ea28b50b6290fb61f44bfaecf162afb7075fa26bec7c7dcce83ec6  cache/04ba0e91562d3afe_0  (1149 bytes)
+  [OK] 305bd2f8ed798bde8377d0f12978c20c3ffa8e9f9a4886474435b04ac21621e2  cache/060f61f3cde283f5_0  (1137 bytes)
+  [OK] e7453f81dbddcd67b2c00f2701760d4e994d7d92d66a8616d0f40303db300a19  cache/0633275dc5535add_0  (1115 bytes)
+  [OK] 17f48b85c841a16f25d6731fd46c6b1d7b21e65d48810a3162c1eed1a3a00075  cache/0ff46334943f17f9_0  (1165 bytes)
+  [OK] 8b23fab06f15c10fcba9210e50e0042e4faa2e96f5ee621154c8abf449c6e2a1  cache/346236ac22d8885f_0  (372 bytes)
+  [OK] fc2faf6b9c2ec651d8364269bb18416010475e6e51a75ff40a0822848fc58ff4  cache/3a6cd640654f7bdc_0  (372 bytes)
+  [OK] da161e43ec7ef0e6ee563285c072455f4c91f59aee832eb2816f482ad9284005  cache/3bc4232f2efb55af_0  (366 bytes)
+  [OK] a0d144c7233967b08c1863635a24994cc6776cdf88dd1955e9bfc3e4242497d6  cache/4799271ef251c97e_0  (1108 bytes)
+  [OK] 0b0874408020d61df92cc6715874766a210e250763bdcc8b0db475a5065d84ea  cache/49517abf6fa4ad48_0  (375 bytes)
+  [OK] d23d3b3c252b50db709b8b8c38aafbe657e406fab5e4f3a86f84fc7b531227a6  cache/6875bf35a55b7185_0  (675 bytes)
+  [OK] d2721bcc441b4f3d96df533e9a5f4518e0a9d7555a9eda6cc3266bc1453f5cb1  cache/7d6c1cf391774b15_0  (1216 bytes)
+  [OK] 39ef3a5e83bf3ebb4e2999173ba25adc83ca70454a7b5f1ada49f5e468615ae9  cache/82621f4298c3df85_0  (1201 bytes)
+  [OK] bd596a0729fa85d916af4b405c239c20512e5b0b2f4378ce4e6e0322aa7da221  cache/85bec9d4e7107d6b_0  (1120 bytes)
+  [OK] c6b8b74b6123e6acf4ae3f8c801e005b867ccbc3380377da3d072874d4bf82c8  cache/99ceb37d5b3746c6_0  (369 bytes)
+  [OK] dc1a0a096f2278b602013665759c23b72653efa52f137d37ec688bcea2058d29  cache/b45e319d7bd4080c_0  (378 bytes)
+  [OK] 2b1d142b24180fb94bcb0a9b9d6ea39c96171e22fee9d62f4d47b8701df88418  cache/c6e983f313e83f47_0  (1128 bytes)
+  [OK] d3bd6150af72e37a207eaf6d22142529aa49d83ed145465387591bb80f853b5f  cache/c8ae54e6678f582e_0  (360 bytes)
+  [OK] 110ebbe002bf3851a4d95a953ee02372e624bbe76d87b31b1286c0006c9e79fb  cache/c9ae516bb82fb77b_0  (1166 bytes)
+  [OK] f4f52d58ef3f48d903275e86e0226429c40bd8cf672902baf63974b019d0a6ae  cache/d9fd7fc36213214c_0  (684 bytes)
+  [OK] 92ae761f46b36d7fa2f879672d751418b9f710d99e74f5a51f755a3b7e6084b6  cache/e2eff2bae7ed0a1d_0  (4020 bytes)
+  [OK] e8373b1fe09fa7e5fe118b6628c903541997402c6cdc12ea7480fb2dedc4b9fe  cache/f20cd2762fd1f7c8_0  (363 bytes)
+  [OK] 7fa0510033d36c37c75f909d9903a42d85155f8b0b900bbb16c09d88730b98d4  cache/f851bc6c66745ff6_0  (363 bytes)
+  [OK] 131cb175e33d8ac018dcb006c109a8f474a5509437e36fdcec617445d2bc193e  cache/f8b6d3eef82c67a6_0  (652 bytes)
+  [OK] 2eb7048d501899c61a548bdbdc120c66507fe6aa40bffba6c82352dc19986ca9  cache/f94942cef31f3712_0  (363 bytes)
+  [OK] fbcfe23a2ecb82b7100c50811691dde0a33aa3da8d176be9882a9db485dc0f2d  cache/index  (24 bytes)
+
+Transfer of custody:
+  Released by: ____________  Date/Time: ____________
+  Received by: ____________  Date/Time: ____________

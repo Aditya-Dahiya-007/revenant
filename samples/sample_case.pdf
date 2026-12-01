@@ -1,0 +1,67 @@
+%PDF-1.4
+1 0 obj
+<</Type/Catalog/Pages 2 0 R>>
+endobj
+2 0 obj
+<</Type/Pages/Kids[3 0 R]/Count 1>>
+endobj
+3 0 obj
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 4 0 R>>>>/Contents 5 0 R>>
+endobj
+4 0 obj
+<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>
+endobj
+5 0 obj
+<</Length 1476>>
+stream
+BT /F1 11 Tf 56 760 Td 15 TL
+(DIGITAL FORENSICS EXAMINATION REQUEST   \(DEMO / TEST FILE\)) Tj
+T* () Tj
+T* (Case Reference: DEMO-2026-007) Tj
+T* (Requesting unit: Revenant self-test) Tj
+T* (Date: 01 December 2026) Tj
+T* () Tj
+T* (1. BACKGROUND) Tj
+T* (This is a demonstration case file for testing Revenant's case-) Tj
+T* (matching feature. The subject is believed to have researched and) Tj
+T* (shopped for consumer electronics online and then cleared their) Tj
+T* (Chrome browsing history to hide the activity.) Tj
+T* () Tj
+T* (2. SCOPE OF EXAMINATION) Tj
+T* (Recover any deleted browsing activity related to researching or) Tj
+T* (buying electronic devices, and match it to the items below.) Tj
+T* () Tj
+T* (3. KEYWORDS OF INTEREST) Tj
+T* (Keywords: electronics, iphone, youtube, amazon, headphones, laptop) Tj
+T* () Tj
+T* (4. SEARCH TERMS TO CHECK FOR) Tj
+T* (Search terms: best iphone deals, wireless earbuds, smartphone review) Tj
+T* () Tj
+T* (5. WEBSITES / TARGETS) Tj
+T* (Targets: amazon.in, flipkart.com, apple.com, youtube.com) Tj
+T* () Tj
+T* (6. ITEMS SOUGHT) Tj
+T* (- Any visits to online electronics retailers.) Tj
+T* (- Search queries mentioning "iphone" or "smartphone".) Tj
+T* (- Watch history or searches on youtube.com.) Tj
+T* (- Any page whose title contains the phrase "add to cart".) Tj
+T* () Tj
+T* (7. NOTES) Tj
+T* (Contact for this demo: analyst@example-forensics.test) Tj
+T* (This document contains no real personal data and is for testing only.) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000054 00000 n 
+0000000105 00000 n 
+0000000217 00000 n 
+0000000280 00000 n 
+trailer
+<</Size 6/Root 1 0 R>>
+startxref
+1806
+%%EOF

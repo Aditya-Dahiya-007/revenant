@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.revenant.autocollect</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Library/Application Support/Revenant/on_mount.sh</string>
+    </array>
+    <!-- Run every time a volume is mounted. The script itself checks it is the Revenant drive. -->
+    <key>StartOnMount</key>
+    <true/>
+    <!-- Do not run at load/boot: only on mount events. -->
+    <key>RunAtLoad</key>
+    <false/>
+    <key>StandardOutPath</key>
+    <string>/Library/Application Support/Revenant/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Library/Application Support/Revenant/launchd.err.log</string>
+</dict>
+</plist>

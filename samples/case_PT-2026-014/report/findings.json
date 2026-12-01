@@ -1,0 +1,807 @@
+{
+  "carving": [
+    {
+      "database": "History",
+      "page_size": 4096,
+      "page_count": 52,
+      "freelist_pages": 0,
+      "free_bytes": 100562,
+      "zero_ratio": 0.9985183270022474,
+      "secure_delete_suspected": true,
+      "verdict": "Free space is zero-filled: secure_delete appears to be ON. Deleted records in this file were overwritten.",
+      "journal_pages": 0,
+      "wal_frames": 0,
+      "records": [],
+      "errors": []
+    },
+    {
+      "database": "Favicons",
+      "page_size": 2048,
+      "page_count": 10,
+      "freelist_pages": 0,
+      "free_bytes": 12174,
+      "zero_ratio": 1.0,
+      "secure_delete_suspected": true,
+      "verdict": "Free space is zero-filled: secure_delete appears to be ON. Deleted records in this file were overwritten.",
+      "journal_pages": 0,
+      "wal_frames": 0,
+      "records": [],
+      "errors": []
+    },
+    {
+      "database": "Top Sites",
+      "page_size": 4096,
+      "page_count": 5,
+      "freelist_pages": 0,
+      "free_bytes": 7759,
+      "zero_ratio": 0.9979378785926022,
+      "secure_delete_suspected": true,
+      "verdict": "Free space is zero-filled: secure_delete appears to be ON. Deleted records in this file were overwritten.",
+      "journal_pages": 0,
+      "wal_frames": 0,
+      "records": [],
+      "errors": []
+    },
+    {
+      "database": "Shortcuts",
+      "page_size": 4096,
+      "page_count": 5,
+      "freelist_pages": 0,
+      "free_bytes": 8110,
+      "zero_ratio": 1.0,
+      "secure_delete_suspected": true,
+      "verdict": "Free space is zero-filled: secure_delete appears to be ON. Deleted records in this file were overwritten.",
+      "journal_pages": 0,
+      "wal_frames": 0,
+      "records": [],
+      "errors": []
+    },
+    {
+      "database": "Network Action Predictor",
+      "page_size": 4096,
+      "page_count": 13,
+      "freelist_pages": 0,
+      "free_bytes": 24513,
+      "zero_ratio": 1.0,
+      "secure_delete_suspected": true,
+      "verdict": "Free space is zero-filled: secure_delete appears to be ON. Deleted records in this file were overwritten.",
+      "journal_pages": 0,
+      "wal_frames": 0,
+      "records": [],
+      "errors": []
+    }
+  ],
+  "session_files": [
+    {
+      "file": "Sessions/Session_13440432469338130",
+      "status": "SNSS v3, 15 navigation records",
+      "navigations": 15
+    },
+    {
+      "file": "Sessions/Session_13440432488713135",
+      "status": "SNSS v3, 7 navigation records",
+      "navigations": 7
+    },
+    {
+      "file": "Sessions/Tabs_13440432490723620",
+      "status": "SNSS v3, 7 navigation records",
+      "navigations": 7
+    },
+    {
+      "file": "Sessions_Encrypted/Session_13440432469339184",
+      "status": "encrypted (SNSS v5); needs the Keychain key",
+      "navigations": 0
+    },
+    {
+      "file": "Sessions_Encrypted/Session_13440432488713394",
+      "status": "encrypted (SNSS v5); needs the Keychain key",
+      "navigations": 0
+    },
+    {
+      "file": "Sessions_Encrypted/Tabs_13440432490724100",
+      "status": "encrypted (SNSS v5); needs the Keychain key",
+      "navigations": 0
+    }
+  ],
+  "cache": {
+    "entries": 24,
+    "pages": 13,
+    "resources_by_site": {
+      "http://weather.localhost": 1,
+      "http://privacy.localhost": 1,
+      "http://paste.localhost": 1,
+      "http://filedrop.localhost": 1,
+      "http://search.localhost": 1,
+      "http://rivalcorp.localhost": 1,
+      "http://vpn.localhost": 1,
+      "https://google.com": 1,
+      "http://mail.localhost": 1,
+      "http://news.localhost": 1,
+      "http://wiki.localhost": 1
+    }
+  },
+  "searches": [
+    {
+      "term": "how to send large files anonymously",
+      "url": "http://search.localhost:50620/search?q=how+to+send+large+files+anonymously",
+      "time": "2026-11-29T13:27:50.947324+00:00",
+      "source": "Disk cache (page), Session file",
+      "deleted": true
+    },
+    {
+      "term": "how to permanently delete chrome history",
+      "url": "http://search.localhost:50620/search?q=how+to+permanently+delete+chrome+history",
+      "time": "2026-11-29T13:27:59.507490+00:00",
+      "source": "Disk cache (page), Session file",
+      "deleted": true
+    }
+  ],
+  "downloads": [],
+  "urls": [
+    {
+      "url": "http://privacy.localhost:50620/guides/erase-browsing-traces",
+      "key": "http://privacy.localhost:50620/guides/erase-browsing-traces",
+      "status": "Deleted",
+      "confidence": "High",
+      "title": "How to Erase Your Browsing Traces",
+      "sources": [
+        "Disk cache (page)",
+        "Session file"
+      ],
+      "first_seen": "2026-11-29T13:28:00.720746+00:00",
+      "last_seen": "2026-11-29T13:28:00.732558+00:00",
+      "observations": 2,
+      "transitions": [
+        "LINK"
+      ]
+    },
+    {
+      "url": "http://search.localhost:50620/search?q=how+to+permanently+delete+chrome+history",
+      "key": "http://search.localhost:50620/search?q=how+to+permanently+delete+chrome+history",
+      "status": "Deleted",
+      "confidence": "High",
+      "title": "how to permanently delete chrome history - Search",
+      "sources": [
+        "Disk cache (page)",
+        "Session file"
+      ],
+      "first_seen": "2026-11-29T13:27:59.497909+00:00",
+      "last_seen": "2026-11-29T13:27:59.507490+00:00",
+      "observations": 2,
+      "transitions": [
+        "TYPED"
+      ]
+    },
+    {
+      "url": "http://vpn.localhost:50620/best-no-log-vpn-2026",
+      "key": "http://vpn.localhost:50620/best-no-log-vpn-2026",
+      "status": "Deleted",
+      "confidence": "High",
+      "title": "Best No-Log VPNs of 2026",
+      "sources": [
+        "Disk cache (page)",
+        "Session file"
+      ],
+      "first_seen": "2026-11-29T13:27:58.275660+00:00",
+      "last_seen": "2026-11-29T13:27:58.281757+00:00",
+      "observations": 2,
+      "transitions": [
+        "LINK"
+      ]
+    },
+    {
+      "url": "http://paste.localhost:50620/p/8f2k1",
+      "key": "http://paste.localhost:50620/p/8f2k1",
+      "status": "Deleted",
+      "confidence": "High",
+      "title": "QuickPaste #8f2k1 - orion-specs-mirror",
+      "sources": [
+        "Disk cache (page)",
+        "Session file"
+      ],
+      "first_seen": "2026-11-29T13:27:57.052197+00:00",
+      "last_seen": "2026-11-29T13:27:57.058612+00:00",
+      "observations": 2,
+      "transitions": [
+        "LINK"
+      ]
+    },
+    {
+      "url": "http://rivalcorp.localhost:50620/careers/senior-hardware-engineer",
+      "key": "http://rivalcorp.localhost:50620/careers/senior-hardware-engineer",
+      "status": "Deleted",
+      "confidence": "High",
+      "title": "RivalCorp Careers - Senior Hardware Engineer",
+      "sources": [
+        "Disk cache (page)",
+        "Session file"
+      ],
+      "first_seen": "2026-11-29T13:27:55.829313+00:00",
+      "last_seen": "2026-11-29T13:27:55.838527+00:00",
+      "observations": 2,
+      "transitions": [
+        "TYPED"
+      ]
+    },
+    {
+      "url": "http://filedrop.localhost:50620/transfer/complete?id=7Q2X9",
+      "key": "http://filedrop.localhost:50620/transfer/complete?id=7Q2X9",
+      "status": "Deleted",
+      "confidence": "High",
+      "title": "FileDrop - Transfer complete (2.4 GB)",
+      "sources": [
+        "Disk cache (page)",
+        "Session file"
+      ],
+      "first_seen": "2026-11-29T13:27:53.383044+00:00",
+      "last_seen": "2026-11-29T13:27:53.389326+00:00",
+      "observations": 2,
+      "transitions": [
+        "LINK"
+      ]
+    },
+    {
+      "url": "http://filedrop.localhost:50620/upload",
+      "key": "http://filedrop.localhost:50620/upload",
+      "status": "Deleted",
+      "confidence": "High",
+      "title": "FileDrop - Send large files anonymously",
+      "sources": [
+        "Disk cache (page)",
+        "Session file"
+      ],
+      "first_seen": "2026-11-29T13:27:52.161809+00:00",
+      "last_seen": "2026-11-29T13:27:52.168107+00:00",
+      "observations": 2,
+      "transitions": [
+        "LINK"
+      ]
+    },
+    {
+      "url": "http://search.localhost:50620/search?q=how+to+send+large+files+anonymously",
+      "key": "http://search.localhost:50620/search?q=how+to+send+large+files+anonymously",
+      "status": "Deleted",
+      "confidence": "High",
+      "title": "how to send large files anonymously - Search",
+      "sources": [
+        "Disk cache (page)",
+        "Session file"
+      ],
+      "first_seen": "2026-11-29T13:27:50.941494+00:00",
+      "last_seen": "2026-11-29T13:27:50.947324+00:00",
+      "observations": 2,
+      "transitions": [
+        "TYPED"
+      ]
+    },
+    {
+      "url": "http://mail.localhost:50620/inbox/compose",
+      "key": "http://mail.localhost:50620/inbox/compose",
+      "status": "Live",
+      "confidence": null,
+      "title": "New message - CorpMail",
+      "sources": [
+        "Disk cache (page)",
+        "History (live)",
+        "Session file"
+      ],
+      "first_seen": "2026-11-29T13:28:01.944819+00:00",
+      "last_seen": "2026-11-29T13:28:01.953688+00:00",
+      "observations": 5,
+      "transitions": [
+        "LINK"
+      ]
+    },
+    {
+      "url": "http://weather.localhost:50620/delhi",
+      "key": "http://weather.localhost:50620/delhi",
+      "status": "Live",
+      "confidence": null,
+      "title": "Delhi Weather - 7 day forecast",
+      "sources": [
+        "Disk cache (page)",
+        "History (live)",
+        "Session file",
+        "Top Sites"
+      ],
+      "first_seen": "2026-11-29T13:27:54.606008+00:00",
+      "last_seen": "2026-11-29T13:27:54.617608+00:00",
+      "observations": 6,
+      "transitions": [
+        "TYPED"
+      ]
+    },
+    {
+      "url": "http://wiki.localhost:50620/projects/orion",
+      "key": "http://wiki.localhost:50620/projects/orion",
+      "status": "Live",
+      "confidence": null,
+      "title": "Project Orion - Internal Wiki (CONFIDENTIAL)",
+      "sources": [
+        "Disk cache (page)",
+        "History (live)",
+        "Session file",
+        "Top Sites"
+      ],
+      "first_seen": "2026-11-29T13:27:49.718028+00:00",
+      "last_seen": "2026-11-29T13:27:49.724650+00:00",
+      "observations": 6,
+      "transitions": [
+        "LINK",
+        "TYPED"
+      ]
+    },
+    {
+      "url": "http://mail.localhost:50620/inbox",
+      "key": "http://mail.localhost:50620/inbox",
+      "status": "Live",
+      "confidence": null,
+      "title": "Inbox (3) - CorpMail",
+      "sources": [
+        "Disk cache (page)",
+        "History (live)",
+        "Session file",
+        "Top Sites"
+      ],
+      "first_seen": "2026-11-29T13:27:48.497089+00:00",
+      "last_seen": "2026-11-29T13:27:48.503270+00:00",
+      "observations": 6,
+      "transitions": [
+        "TYPED"
+      ]
+    },
+    {
+      "url": "http://news.localhost:50620/",
+      "key": "http://news.localhost:50620/",
+      "status": "Live",
+      "confidence": null,
+      "title": "Morning Brief - Daily News",
+      "sources": [
+        "Disk cache (page)",
+        "History (live)",
+        "Session file",
+        "Top Sites"
+      ],
+      "first_seen": "2026-11-29T13:27:47.279675+00:00",
+      "last_seen": "2026-11-29T13:27:47.287299+00:00",
+      "observations": 4,
+      "transitions": [
+        "TYPED"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "url": "http://news.localhost:50620/",
+      "key": "http://news.localhost:50620/",
+      "source": "Disk cache (page)",
+      "time": "2026-11-29T13:27:47.279675+00:00",
+      "title": "Morning Brief - Daily News",
+      "detail": "cache entry 0633275dc5535add_0, HTTP 200",
+      "transition": "",
+      "status": "Live"
+    },
+    {
+      "url": "http://news.localhost:50620/",
+      "key": "http://news.localhost:50620/",
+      "source": "History (live)",
+      "time": "2026-11-29T13:27:47.287299+00:00",
+      "title": "Morning Brief - Daily News",
+      "detail": "visit",
+      "transition": "TYPED",
+      "status": "Live"
+    },
+    {
+      "url": "http://news.localhost:50620/",
+      "key": "http://news.localhost:50620/",
+      "source": "Session file",
+      "time": "2026-11-29T13:27:47.287299+00:00",
+      "title": null,
+      "detail": "session tab, Session_13440432469338130",
+      "transition": "TYPED",
+      "status": "Live"
+    },
+    {
+      "url": "http://mail.localhost:50620/inbox",
+      "key": "http://mail.localhost:50620/inbox",
+      "source": "Disk cache (page)",
+      "time": "2026-11-29T13:27:48.497089+00:00",
+      "title": "Inbox (3) - CorpMail",
+      "detail": "cache entry 4799271ef251c97e_0, HTTP 200",
+      "transition": "",
+      "status": "Live"
+    },
+    {
+      "url": "http://mail.localhost:50620/inbox",
+      "key": "http://mail.localhost:50620/inbox",
+      "source": "History (live)",
+      "time": "2026-11-29T13:27:48.503270+00:00",
+      "title": "Inbox (3) - CorpMail",
+      "detail": "visit",
+      "transition": "TYPED",
+      "status": "Live"
+    },
+    {
+      "url": "http://mail.localhost:50620/inbox",
+      "key": "http://mail.localhost:50620/inbox",
+      "source": "Session file",
+      "time": "2026-11-29T13:27:48.503270+00:00",
+      "title": null,
+      "detail": "session tab, Session_13440432469338130",
+      "transition": "TYPED",
+      "status": "Live"
+    },
+    {
+      "url": "http://mail.localhost:50620/inbox",
+      "key": "http://mail.localhost:50620/inbox",
+      "source": "Session file",
+      "time": "2026-11-29T13:27:48.503270+00:00",
+      "title": "Inbox (3) - CorpMail",
+      "detail": "session tab, Session_13440432488713135",
+      "transition": "TYPED",
+      "status": "Live"
+    },
+    {
+      "url": "http://mail.localhost:50620/inbox",
+      "key": "http://mail.localhost:50620/inbox",
+      "source": "Session file",
+      "time": "2026-11-29T13:27:48.503270+00:00",
+      "title": "Inbox (3) - CorpMail",
+      "detail": "closed tab, Tabs_13440432490723620",
+      "transition": "TYPED",
+      "status": "Live"
+    },
+    {
+      "url": "http://wiki.localhost:50620/projects/orion",
+      "key": "http://wiki.localhost:50620/projects/orion",
+      "source": "Disk cache (page)",
+      "time": "2026-11-29T13:27:49.718028+00:00",
+      "title": "Project Orion - Internal Wiki (CONFIDENTIAL)",
+      "detail": "cache entry 0ff46334943f17f9_0, HTTP 200",
+      "transition": "",
+      "status": "Live"
+    },
+    {
+      "url": "http://wiki.localhost:50620/projects/orion",
+      "key": "http://wiki.localhost:50620/projects/orion",
+      "source": "History (live)",
+      "time": "2026-11-29T13:27:49.724650+00:00",
+      "title": "Project Orion - Internal Wiki (CONFIDENTIAL)",
+      "detail": "visit",
+      "transition": "TYPED",
+      "status": "Live"
+    },
+    {
+      "url": "http://wiki.localhost:50620/projects/orion",
+      "key": "http://wiki.localhost:50620/projects/orion",
+      "source": "Session file",
+      "time": "2026-11-29T13:27:49.724650+00:00",
+      "title": null,
+      "detail": "session tab, Session_13440432469338130",
+      "transition": "LINK",
+      "status": "Live"
+    },
+    {
+      "url": "http://wiki.localhost:50620/projects/orion",
+      "key": "http://wiki.localhost:50620/projects/orion",
+      "source": "Session file",
+      "time": "2026-11-29T13:27:49.724650+00:00",
+      "title": "Project Orion - Internal Wiki (CONFIDENTIAL)",
+      "detail": "session tab, Session_13440432488713135",
+      "transition": "LINK",
+      "status": "Live"
+    },
+    {
+      "url": "http://wiki.localhost:50620/projects/orion",
+      "key": "http://wiki.localhost:50620/projects/orion",
+      "source": "Session file",
+      "time": "2026-11-29T13:27:49.724650+00:00",
+      "title": "Project Orion - Internal Wiki (CONFIDENTIAL)",
+      "detail": "closed tab, Tabs_13440432490723620",
+      "transition": "LINK",
+      "status": "Live"
+    },
+    {
+      "url": "http://search.localhost:50620/search?q=how+to+send+large+files+anonymously",
+      "key": "http://search.localhost:50620/search?q=how+to+send+large+files+anonymously",
+      "source": "Disk cache (page)",
+      "time": "2026-11-29T13:27:50.941494+00:00",
+      "title": "how to send large files anonymously - Search",
+      "detail": "cache entry 82621f4298c3df85_0, HTTP 200",
+      "transition": "",
+      "status": "Deleted"
+    },
+    {
+      "url": "http://search.localhost:50620/search?q=how+to+send+large+files+anonymously",
+      "key": "http://search.localhost:50620/search?q=how+to+send+large+files+anonymously",
+      "source": "Session file",
+      "time": "2026-11-29T13:27:50.947324+00:00",
+      "title": null,
+      "detail": "session tab, Session_13440432469338130",
+      "transition": "TYPED",
+      "status": "Deleted"
+    },
+    {
+      "url": "http://filedrop.localhost:50620/upload",
+      "key": "http://filedrop.localhost:50620/upload",
+      "source": "Disk cache (page)",
+      "time": "2026-11-29T13:27:52.161809+00:00",
+      "title": "FileDrop - Send large files anonymously",
+      "detail": "cache entry f8b6d3eef82c67a6_0, HTTP 200",
+      "transition": "",
+      "status": "Deleted"
+    },
+    {
+      "url": "http://filedrop.localhost:50620/upload",
+      "key": "http://filedrop.localhost:50620/upload",
+      "source": "Session file",
+      "time": "2026-11-29T13:27:52.168107+00:00",
+      "title": null,
+      "detail": "session tab, Session_13440432469338130",
+      "transition": "LINK",
+      "status": "Deleted"
+    },
+    {
+      "url": "http://filedrop.localhost:50620/transfer/complete?id=7Q2X9",
+      "key": "http://filedrop.localhost:50620/transfer/complete?id=7Q2X9",
+      "source": "Disk cache (page)",
+      "time": "2026-11-29T13:27:53.383044+00:00",
+      "title": "FileDrop - Transfer complete (2.4 GB)",
+      "detail": "cache entry 6875bf35a55b7185_0, HTTP 200",
+      "transition": "",
+      "status": "Deleted"
+    },
+    {
+      "url": "http://filedrop.localhost:50620/transfer/complete?id=7Q2X9",
+      "key": "http://filedrop.localhost:50620/transfer/complete?id=7Q2X9",
+      "source": "Session file",
+      "time": "2026-11-29T13:27:53.389326+00:00",
+      "title": null,
+      "detail": "session tab, Session_13440432469338130",
+      "transition": "LINK",
+      "status": "Deleted"
+    },
+    {
+      "url": "http://weather.localhost:50620/delhi",
+      "key": "http://weather.localhost:50620/delhi",
+      "source": "Disk cache (page)",
+      "time": "2026-11-29T13:27:54.606008+00:00",
+      "title": "Delhi Weather - 7 day forecast",
+      "detail": "cache entry 060f61f3cde283f5_0, HTTP 200",
+      "transition": "",
+      "status": "Live"
+    },
+    {
+      "url": "http://weather.localhost:50620/delhi",
+      "key": "http://weather.localhost:50620/delhi",
+      "source": "History (live)",
+      "time": "2026-11-29T13:27:54.617608+00:00",
+      "title": "Delhi Weather - 7 day forecast",
+      "detail": "visit",
+      "transition": "TYPED",
+      "status": "Live"
+    },
+    {
+      "url": "http://weather.localhost:50620/delhi",
+      "key": "http://weather.localhost:50620/delhi",
+      "source": "Session file",
+      "time": "2026-11-29T13:27:54.617608+00:00",
+      "title": null,
+      "detail": "session tab, Session_13440432469338130",
+      "transition": "TYPED",
+      "status": "Live"
+    },
+    {
+      "url": "http://weather.localhost:50620/delhi",
+      "key": "http://weather.localhost:50620/delhi",
+      "source": "Session file",
+      "time": "2026-11-29T13:27:54.617608+00:00",
+      "title": "Delhi Weather - 7 day forecast",
+      "detail": "session tab, Session_13440432488713135",
+      "transition": "TYPED",
+      "status": "Live"
+    },
+    {
+      "url": "http://weather.localhost:50620/delhi",
+      "key": "http://weather.localhost:50620/delhi",
+      "source": "Session file",
+      "time": "2026-11-29T13:27:54.617608+00:00",
+      "title": "Delhi Weather - 7 day forecast",
+      "detail": "closed tab, Tabs_13440432490723620",
+      "transition": "TYPED",
+      "status": "Live"
+    },
+    {
+      "url": "http://rivalcorp.localhost:50620/careers/senior-hardware-engineer",
+      "key": "http://rivalcorp.localhost:50620/careers/senior-hardware-engineer",
+      "source": "Disk cache (page)",
+      "time": "2026-11-29T13:27:55.829313+00:00",
+      "title": "RivalCorp Careers - Senior Hardware Engineer",
+      "detail": "cache entry d9fd7fc36213214c_0, HTTP 200",
+      "transition": "",
+      "status": "Deleted"
+    },
+    {
+      "url": "http://rivalcorp.localhost:50620/careers/senior-hardware-engineer",
+      "key": "http://rivalcorp.localhost:50620/careers/senior-hardware-engineer",
+      "source": "Session file",
+      "time": "2026-11-29T13:27:55.838527+00:00",
+      "title": null,
+      "detail": "session tab, Session_13440432469338130",
+      "transition": "TYPED",
+      "status": "Deleted"
+    },
+    {
+      "url": "http://paste.localhost:50620/p/8f2k1",
+      "key": "http://paste.localhost:50620/p/8f2k1",
+      "source": "Disk cache (page)",
+      "time": "2026-11-29T13:27:57.052197+00:00",
+      "title": "QuickPaste #8f2k1 - orion-specs-mirror",
+      "detail": "cache entry 04ba0e91562d3afe_0, HTTP 200",
+      "transition": "",
+      "status": "Deleted"
+    },
+    {
+      "url": "http://paste.localhost:50620/p/8f2k1",
+      "key": "http://paste.localhost:50620/p/8f2k1",
+      "source": "Session file",
+      "time": "2026-11-29T13:27:57.058612+00:00",
+      "title": null,
+      "detail": "session tab, Session_13440432469338130",
+      "transition": "LINK",
+      "status": "Deleted"
+    },
+    {
+      "url": "http://vpn.localhost:50620/best-no-log-vpn-2026",
+      "key": "http://vpn.localhost:50620/best-no-log-vpn-2026",
+      "source": "Disk cache (page)",
+      "time": "2026-11-29T13:27:58.275660+00:00",
+      "title": "Best No-Log VPNs of 2026",
+      "detail": "cache entry c6e983f313e83f47_0, HTTP 200",
+      "transition": "",
+      "status": "Deleted"
+    },
+    {
+      "url": "http://vpn.localhost:50620/best-no-log-vpn-2026",
+      "key": "http://vpn.localhost:50620/best-no-log-vpn-2026",
+      "source": "Session file",
+      "time": "2026-11-29T13:27:58.281757+00:00",
+      "title": null,
+      "detail": "session tab, Session_13440432469338130",
+      "transition": "LINK",
+      "status": "Deleted"
+    },
+    {
+      "url": "http://search.localhost:50620/search?q=how+to+permanently+delete+chrome+history",
+      "key": "http://search.localhost:50620/search?q=how+to+permanently+delete+chrome+history",
+      "source": "Disk cache (page)",
+      "time": "2026-11-29T13:27:59.497909+00:00",
+      "title": "how to permanently delete chrome history - Search",
+      "detail": "cache entry 7d6c1cf391774b15_0, HTTP 200",
+      "transition": "",
+      "status": "Deleted"
+    },
+    {
+      "url": "http://search.localhost:50620/search?q=how+to+permanently+delete+chrome+history",
+      "key": "http://search.localhost:50620/search?q=how+to+permanently+delete+chrome+history",
+      "source": "Session file",
+      "time": "2026-11-29T13:27:59.507490+00:00",
+      "title": null,
+      "detail": "session tab, Session_13440432469338130",
+      "transition": "TYPED",
+      "status": "Deleted"
+    },
+    {
+      "url": "http://privacy.localhost:50620/guides/erase-browsing-traces",
+      "key": "http://privacy.localhost:50620/guides/erase-browsing-traces",
+      "source": "Disk cache (page)",
+      "time": "2026-11-29T13:28:00.720746+00:00",
+      "title": "How to Erase Your Browsing Traces",
+      "detail": "cache entry c9ae516bb82fb77b_0, HTTP 200",
+      "transition": "",
+      "status": "Deleted"
+    },
+    {
+      "url": "http://privacy.localhost:50620/guides/erase-browsing-traces",
+      "key": "http://privacy.localhost:50620/guides/erase-browsing-traces",
+      "source": "Session file",
+      "time": "2026-11-29T13:28:00.732558+00:00",
+      "title": null,
+      "detail": "session tab, Session_13440432469338130",
+      "transition": "LINK",
+      "status": "Deleted"
+    },
+    {
+      "url": "http://mail.localhost:50620/inbox/compose",
+      "key": "http://mail.localhost:50620/inbox/compose",
+      "source": "Disk cache (page)",
+      "time": "2026-11-29T13:28:01.944819+00:00",
+      "title": "New message - CorpMail",
+      "detail": "cache entry 85bec9d4e7107d6b_0, HTTP 200",
+      "transition": "",
+      "status": "Live"
+    },
+    {
+      "url": "http://mail.localhost:50620/inbox/compose",
+      "key": "http://mail.localhost:50620/inbox/compose",
+      "source": "History (live)",
+      "time": "2026-11-29T13:28:01.953688+00:00",
+      "title": "New message - CorpMail",
+      "detail": "visit",
+      "transition": "LINK",
+      "status": "Live"
+    },
+    {
+      "url": "http://mail.localhost:50620/inbox/compose",
+      "key": "http://mail.localhost:50620/inbox/compose",
+      "source": "Session file",
+      "time": "2026-11-29T13:28:01.953688+00:00",
+      "title": null,
+      "detail": "session tab, Session_13440432469338130",
+      "transition": "LINK",
+      "status": "Live"
+    },
+    {
+      "url": "http://mail.localhost:50620/inbox/compose",
+      "key": "http://mail.localhost:50620/inbox/compose",
+      "source": "Session file",
+      "time": "2026-11-29T13:28:01.953688+00:00",
+      "title": "New message - CorpMail",
+      "detail": "session tab, Session_13440432488713135",
+      "transition": "LINK",
+      "status": "Live"
+    },
+    {
+      "url": "http://mail.localhost:50620/inbox/compose",
+      "key": "http://mail.localhost:50620/inbox/compose",
+      "source": "Session file",
+      "time": "2026-11-29T13:28:01.953688+00:00",
+      "title": "New message - CorpMail",
+      "detail": "closed tab, Tabs_13440432490723620",
+      "transition": "LINK",
+      "status": "Live"
+    }
+  ],
+  "undated": [
+    {
+      "url": "http://news.localhost:50620/",
+      "key": "http://news.localhost:50620/",
+      "source": "Top Sites",
+      "time": null,
+      "title": "Morning Brief - Daily News",
+      "detail": "rank 0",
+      "transition": "",
+      "status": "Live"
+    },
+    {
+      "url": "http://mail.localhost:50620/inbox",
+      "key": "http://mail.localhost:50620/inbox",
+      "source": "Top Sites",
+      "time": null,
+      "title": "Inbox (3) - CorpMail",
+      "detail": "rank 1",
+      "transition": "",
+      "status": "Live"
+    },
+    {
+      "url": "http://wiki.localhost:50620/projects/orion",
+      "key": "http://wiki.localhost:50620/projects/orion",
+      "source": "Top Sites",
+      "time": null,
+      "title": "Project Orion - Internal Wiki (CONFIDENTIAL)",
+      "detail": "rank 2",
+      "transition": "",
+      "status": "Live"
+    },
+    {
+      "url": "http://weather.localhost:50620/delhi",
+      "key": "http://weather.localhost:50620/delhi",
+      "source": "Top Sites",
+      "time": null,
+      "title": "Delhi Weather - 7 day forecast",
+      "detail": "rank 3",
+      "transition": "",
+      "status": "Live"
+    }
+  ]
+}

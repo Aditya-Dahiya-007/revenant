@@ -1,0 +1,14 @@
+status,confidence,url,title,first_seen_utc,last_seen_utc,sources,observations,transitions
+Deleted,High,http://privacy.localhost:50620/guides/erase-browsing-traces,How to Erase Your Browsing Traces,2026-11-29T13:28:00.720746+00:00,2026-11-29T13:28:00.732558+00:00,Disk cache (page); Session file,2,LINK
+Deleted,High,http://search.localhost:50620/search?q=how+to+permanently+delete+chrome+history,how to permanently delete chrome history - Search,2026-11-29T13:27:59.497909+00:00,2026-11-29T13:27:59.507490+00:00,Disk cache (page); Session file,2,TYPED
+Deleted,High,http://vpn.localhost:50620/best-no-log-vpn-2026,Best No-Log VPNs of 2026,2026-11-29T13:27:58.275660+00:00,2026-11-29T13:27:58.281757+00:00,Disk cache (page); Session file,2,LINK
+Deleted,High,http://paste.localhost:50620/p/8f2k1,QuickPaste #8f2k1 - orion-specs-mirror,2026-11-29T13:27:57.052197+00:00,2026-11-29T13:27:57.058612+00:00,Disk cache (page); Session file,2,LINK
+Deleted,High,http://rivalcorp.localhost:50620/careers/senior-hardware-engineer,RivalCorp Careers - Senior Hardware Engineer,2026-11-29T13:27:55.829313+00:00,2026-11-29T13:27:55.838527+00:00,Disk cache (page); Session file,2,TYPED
+Deleted,High,http://filedrop.localhost:50620/transfer/complete?id=7Q2X9,FileDrop - Transfer complete (2.4 GB),2026-11-29T13:27:53.383044+00:00,2026-11-29T13:27:53.389326+00:00,Disk cache (page); Session file,2,LINK
+Deleted,High,http://filedrop.localhost:50620/upload,FileDrop - Send large files anonymously,2026-11-29T13:27:52.161809+00:00,2026-11-29T13:27:52.168107+00:00,Disk cache (page); Session file,2,LINK
+Deleted,High,http://search.localhost:50620/search?q=how+to+send+large+files+anonymously,how to send large files anonymously - Search,2026-11-29T13:27:50.941494+00:00,2026-11-29T13:27:50.947324+00:00,Disk cache (page); Session file,2,TYPED
+Live,,http://mail.localhost:50620/inbox/compose,New message - CorpMail,2026-11-29T13:28:01.944819+00:00,2026-11-29T13:28:01.953688+00:00,Disk cache (page); History (live); Session file,5,LINK
+Live,,http://weather.localhost:50620/delhi,Delhi Weather - 7 day forecast,2026-11-29T13:27:54.606008+00:00,2026-11-29T13:27:54.617608+00:00,Disk cache (page); History (live); Session file; Top Sites,6,TYPED
+Live,,http://wiki.localhost:50620/projects/orion,Project Orion - Internal Wiki (CONFIDENTIAL),2026-11-29T13:27:49.718028+00:00,2026-11-29T13:27:49.724650+00:00,Disk cache (page); History (live); Session file; Top Sites,6,LINK; TYPED
+Live,,http://mail.localhost:50620/inbox,Inbox (3) - CorpMail,2026-11-29T13:27:48.497089+00:00,2026-11-29T13:27:48.503270+00:00,Disk cache (page); History (live); Session file; Top Sites,6,TYPED
+Live,,http://news.localhost:50620/,Morning Brief - Daily News,2026-11-29T13:27:47.279675+00:00,2026-11-29T13:27:47.287299+00:00,Disk cache (page); History (live); Session file; Top Sites,4,TYPED
