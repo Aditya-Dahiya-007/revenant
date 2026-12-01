@@ -147,7 +147,7 @@ def _entry_key(cache, raw, key_len, long_key):
     return text
 
 
-def parse_blockfile_dir(cache_dir):
+def parse_blockfile_dir(cache_dir, keep_body=False):
     try:
         cache = BlockCache(cache_dir)
     except OSError:
@@ -175,7 +175,7 @@ def parse_blockfile_dir(cache_dir):
         # when the response headers still decode.
         if s1 and (live or info["status"]):
             body = cache.read(a1, s1) or b""
-        finish_entry(entry, info, body, subframe)
+        finish_entry(entry, info, body, subframe, keep_body=keep_body)
         if entry["url"].startswith(("http://", "https://")):
             out.append(entry)
     return out

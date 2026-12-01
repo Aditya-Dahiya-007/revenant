@@ -16,6 +16,7 @@ import sys
 from . import TOOL_NAME, __version__
 from .acquire import AcquisitionError, acquire
 from .collect import collect, print_profiles
+from .launcher import run_launcher
 from .webui import run_ui
 from .discover import discover, problem_hint
 from .correlate import analyze
@@ -47,6 +48,11 @@ def cmd_profiles(args):
 def cmd_ui(args):
     run_ui(out_dir=args.out, host=args.host, port=args.port,
            open_browser=not args.no_browser, usb=args.usb)
+
+
+def cmd_launch(args):
+    run_launcher(out_dir=args.out, host=args.host, port=args.port,
+                 open_browser=not args.no_browser, usb=args.usb)
 
 
 def cmd_collect(args):
@@ -141,6 +147,14 @@ def main(argv=None):
     p.add_argument("--no-browser", action="store_true", help="do not open a browser automatically")
     p.add_argument("--usb", action="store_true", help=argparse.SUPPRESS)
     p.set_defaults(fn=cmd_ui)
+
+    p = sub.add_parser("launch", help="landing page to choose Revenant or CDR_Tech")
+    p.add_argument("--out", default="cases", help="where recovered cases are written")
+    p.add_argument("--host", default="127.0.0.1", help=argparse.SUPPRESS)
+    p.add_argument("--port", type=int, default=0, help="fixed port (default: pick a free one)")
+    p.add_argument("--no-browser", action="store_true", help="do not open a browser automatically")
+    p.add_argument("--usb", action="store_true", help=argparse.SUPPRESS)
+    p.set_defaults(fn=cmd_launch)
 
     def case_args(p):
         p.add_argument("--profile", required=True, help="browser profile folder (e.g. .../Chrome/Default)")

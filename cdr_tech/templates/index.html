@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototype Multi-Format CDR Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .navbar { background-color: #0b1a30 !important; }
+        .hero-section { background-color: #0b1a30; color: white; padding: 4rem 0 3rem 0; border-bottom: 4px solid #00c851; }
+        .card { border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        .upload-zone { border: 2px dashed #cbd5e1; border-radius: 8px; padding: 3rem 1rem; text-align: center; background-color: #ffffff; cursor: pointer; transition: border-color 0.2s ease-in-out; }
+        .upload-zone:hover { border-color: #0d6efd; background-color: #f8fafc; }
+        .btn-cyber { background-color: #00c851; color: white; font-weight: bold; border: none; padding: 0.75rem 2rem; border-radius: 4px; }
+        .btn-cyber:hover { background-color: #007e33; color: white; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1 font-monospace">⚔ PROTOTYPE MULTI-FORMAT CDR PLATFORM</span>
+            <div>
+                <a href="/dashboard" class="btn btn-outline-light btn-sm me-2">Analytics Dashboard</a>
+                <a href="/vault" class="btn btn-outline-light btn-sm">Threat Vault</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-5 fw-bold">Content Disarm & Reconstruction Platform</h1>
+            <p class="lead text-secondary-emphasis">Deconstruct incoming files, remove dynamic code/active threats, and rebuild safe sanitized files in real time.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="card p-4">
+                    <h3 class="h5 fw-bold mb-3 text-dark">Ingest Attachment or Document</h3>
+                    
+                    <form action="/scan" method="post" enctype="multipart/form-data">
+                        <div class="upload-zone mb-4" id="drop-zone" onclick="document.getElementById('file-input').click()">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="#64748b" class="bi bi-shield-lock-fill mb-2" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M8 0c-.69 0-1.843.265-2.928.56-1.11.3-2.229.655-2.887.87a1.54 1.54 0 0 0-1.044 1.262c-.596 4.477.787 7.7 2.899 9.905C6.208 14.84 7.42 15.685 8 16c.58-.315 1.792-1.159 3.06-2.403 2.112-2.204 3.495-5.428 2.899-9.905a1.54 1.54 0 0 0-1.044-1.263 62 62 0 0 0-2.887-.87C9.843.266 8.69 0 8 0m0 5a1.5 1.5 0 0 1 .5 2.915V9a1.5 1.5 0 0 1-3 0V7.915A1.5 1.5 0 0 1 8 5"/>
+                            </svg>
+                            <p class="mb-1 fw-semibold text-slate-700">Drag & Drop file here, or click to browse</p>
+                            <small class="text-muted block">Supported Formats: PDF, DOCX, TXT, XLSX, XLSM, ZIP, JPG, JPEG, PNG, GIF</small>
+                            <input type="file" name="file" id="file-input" class="d-none" required onchange="updateFileName(this)">
+                            <div id="file-name-display" class="mt-2 text-primary fw-bold"></div>
+                        </div>
+
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn-cyber">Initialize CDR Sanitization</button>
+                        </div>
+                    </form>
+
+                    <div class="border-top pt-3 text-muted">
+                        <div class="row font-monospace fs-7">
+                            <div class="col-6">⚔ Max Upload Size: <span class="text-danger">50 MB</span></div>
+                            <div class="col-6 text-end">🔐 Zero-Trust Sanitization</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function updateFileName(input) {
+            const display = document.getElementById('file-name-display');
+            if (input.files && input.files.length > 0) {
+                display.textContent = `Selected: ${input.files[0].name} (${(input.files[0].size / 1024 / 1024).toFixed(2)} MB)`;
+            } else {
+                display.textContent = "";
+            }
+        }
+
+        // Drag and drop logic
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.style.borderColor = '#0d6efd';
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.style.borderColor = '#cbd5e1';
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.style.borderColor = '#cbd5e1';
+            if (e.dataTransfer.files.length > 0) {
+                fileInput.files = e.dataTransfer.files;
+                updateFileName(fileInput);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+    "ca7a4ef331981f6fc0bf994073957d4c83f2d5c7501e24320dfd96dc667dbd86": {
+        "malware_family": "Emotet / Trickbot Dropper",
+        "description": "Known malicious Excel macro acting as a first-stage downloader.",
+        "mitre_techniques": ["T1566.001 - Spearphishing Attachment", "T1059.005 - VBScript"],
+        "severity": "CRITICAL",
+        "recommendation": "Do not execute. Ensure macro settings are set to Disable All. Check firewall logs for outbound C2 traffic."
+    },
+    "03cab7a81df88569114ef8625771f3c15b343712ce7c8c0c27c2ddae3be72328": {
+        "malware_family": "PDF.JS.Exploit",
+        "description": "PDF containing malicious JavaScript configured to trigger upon rendering.",
+        "mitre_techniques": ["T1059.007 - JavaScript"],
+        "severity": "CRITICAL",
+        "recommendation": "Update PDF viewers. Disable JavaScript execution in PDF reader settings."
+    }
+}

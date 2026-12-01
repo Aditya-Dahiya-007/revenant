@@ -1,0 +1,26 @@
+<style>
+    .badge { padding: 5px 10px; border-radius: 4px; font-weight: bold; color: white; }
+    .SAFE { background-color: #28a745; }
+    .MEDIUM { background-color: #ffc107; color: black; }
+    .HIGH { background-color: #fd7e14; }
+    .CRITICAL { background-color: #dc3545; }
+</style>
+
+<h2>Scan Result</h2>
+
+<p>
+    Threat Level: 
+    <span class="badge {{ report.threat_summary.risk_level }}">
+        {{ report.threat_summary.risk_level }}
+    </span>
+</p>
+
+<h3>Detected Threats ({{ report.threat_summary.total_threats }})</h3>
+<ul>
+    {% for t in report.threats %}
+    <li>
+        <strong>{{ t.name }}</strong> (Severity: {{ t.severity }})<br>
+        <small>Action: {{ t.action_taken if t.action_taken else 'Purged' }}</small>
+    </li>
+    {% endfor %}
+</ul>

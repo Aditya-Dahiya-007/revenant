@@ -52,9 +52,9 @@ echo
 # Clear it for this kit only (harmless if there is nothing to clear).
 xattr -dr com.apple.quarantine "$DIR" 2>/dev/null || true
 if [ -x "$DIR/bin/mac/revenant/revenant" ]; then
-  "$DIR/bin/mac/revenant/revenant" ui --usb --out "$DIR/cases" "$@"
+  "$DIR/bin/mac/revenant/revenant" launch --usb --out "$DIR/cases" "$@"
 else
-  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$DIR/app" python3 -B -m revenant ui --usb --out "$DIR/cases" "$@"
+  PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$DIR/app" python3 -B -m revenant launch --usb --out "$DIR/cases" "$@"
 fi
 code=$?
 echo
@@ -72,7 +72,7 @@ LINUX_LAUNCHER = """#!/bin/sh
 # Revenant USB launcher for Linux (needs python3). Everything is written to the USB drive.
 DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$DIR" || exit 1
-PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$DIR/app" python3 -B -m revenant ui --usb --out "$DIR/cases" "$@"
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$DIR/app" python3 -B -m revenant launch --usb --out "$DIR/cases" "$@"
 """
 
 WIN_LAUNCHER = r"""@echo off
@@ -81,7 +81,7 @@ title Revenant - browser history recovery
 cd /d "%~dp0"
 set PYTHONDONTWRITEBYTECODE=1
 set PYTHONUTF8=1
-"%~dp0bin\windows\python\python.exe" -B -X utf8 -m revenant ui --usb --out "%~dp0cases" %*
+"%~dp0bin\windows\python\python.exe" -B -X utf8 -m revenant launch --usb --out "%~dp0cases" %*
 echo.
 pause
 """

@@ -133,7 +133,11 @@ def _decode_body(body, encoding):
     return body
 
 
-def parse_entry(path):
+# Public alias: the file-extractor (extract.py) decodes cached bodies with this.
+decode_body = _decode_body
+
+
+def parse_entry(path, keep_body=False):
     try:
         with open(path, "rb") as f:
             d = f.read()
@@ -162,7 +166,7 @@ def parse_entry(path):
             eof1 = s0_start - EOF_SIZE
             if struct.unpack_from("<Q", d, eof1)[0] == EOF_MAGIC:
                 body = d[24 + key_len:eof1]
-    return finish_entry(entry, info, body, subframe)
+    return finish_entry(entry, info, body, subframe, keep_body=keep_body)
 
 
 def new_entry(source_file, key, size):
@@ -172,11 +176,18 @@ def new_entry(source_file, key, size):
             "frame_site": frame, "size": size, "deleted": False}, subframe
 
 
-def finish_entry(entry, info, body, subframe):
-    """Add HTTP details, page title and page/visit classification to an entry."""
+def finish_entry(entry, info, body, subframe, keep_body=False):
+    """Add HTTP details, page title and page/visit classification to an entry.
+
+    When keep_body is set, the raw (still-compressed) response body and its
+    content-encoding are kept on the entry so extract.py can write it out as a file.
+    """
     entry.update(info)
     headers = info["headers"]
     ctype = headers.get("content-type", "")
+    if keep_body:
+        entry["body_raw"] = body
+        entry["content_encoding"] = headers.get("content-encoding")
     entry["content_type"] = ctype.split(";")[0].strip().lower()
     entry["body_size"] = len(body)
     entry["title"] = None
@@ -218,18 +229,18 @@ def cache_format(cache_dir):
     return None
 
 
-def parse_cache_dir(cache_dir):
+def parse_cache_dir(cache_dir, keep_body=False):
     """Parse a Chromium disk cache folder in either on-disk format."""
     if cache_format(cache_dir) == "blockfile":
         from .chrome_blockfile import parse_blockfile_dir
-        return parse_blockfile_dir(cache_dir)
+        return parse_blockfile_dir(cache_dir, keep_body=keep_body)
     entries = []
     if not cache_dir or not os.path.isdir(cache_dir):
         return entries
     for name in sorted(os.listdir(cache_dir)):
         if not re.fullmatch(r"[0-9a-f]{16}_0", name):
             continue
-        e = parse_entry(os.path.join(cache_dir, name))
+        e = parse_entry(os.path.join(cache_dir, name), keep_body=keep_body)
         if e and e["url"].startswith(("http://", "https://")):
             entries.append(e)
     return entries

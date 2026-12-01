@@ -1,0 +1,188 @@
+{
+    "b80a9cdb3fa36b105a1fd81b2ce668440d9012dec4d01cf9ee9a331c165b9824": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact"
+    },
+    "e12f5cfe42054f7d24ea7328c3e594a0a0b74d4e1483a31aa821fa80c4a03dda": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact"
+    },
+    "e4a4706463079ca1df7a4cdc757225f8904a0a4b8ce752a9358d1e7ea60db13e": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact"
+    },
+    "6aa765b782692bda6bb1c86d2c8d9972a4d17bfbbd74c09a4c04c7363fcd737a": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact"
+    },
+    "1b9e9ee35394423080203738fc7c247fd3d87a8589864b7fb02cecadd88ddfd1": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact"
+    },
+    "e533933702f808a27a06b2ec20f59c672a84639741b6586ebf7030659b6fe141": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact"
+    },
+    "9ad20d576ee83eb011fb8b30b7cbc62b0ad7ca73c3858488052742b2e2a77e86": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact"
+    },
+    "43dfcafbf47b6c56d0555cd1c172f86ebf0ef3bf6a972be22d940084c11e4f89": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact"
+    },
+    "aeab26f74201a842cee0c746521ba9699fb139b155cce14e8aed97e4f48c2c5d": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact"
+    },
+    "6c00ad62f13a9272667ef992aca2f89c37b0c64d3b3b7111ef71d15589433d4a": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact"
+    },
+    "f9111dd61a8b652538cdce6e143246a1d95f7aad2843c870f2f0bc5ada691677": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact"
+    },
+    "a43ed2e016256cf8b52754bc43911af103cf09cf10d16831369e7efd2d54d4a0": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact"
+    },
+    "f53f1a4dc28b3ab4f9be5ac066512dfe5656bb6fa140e9529abfaa0a221bd1b7": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact"
+    },
+    "aa97a245570d2c761f1c33a34aac195cd4221bece6a05bbbcd3f0273d5e3603b": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact"
+    },
+    "ced7bcbd179eaf0ebfea7c48d9cb03b276861cb8f42d0933aacf3391f6b102bb": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact"
+    },
+    "bd1984306882d62877001ef63de036bdd5036af1d186d56cccd135e9c6420b55": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact"
+    },
+    "25585bf0aa3509e4d91f57b70134e0eea4565713ef38c7b441c51f6f9a1d30b8": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact"
+    },
+    "3f07c92e5fe36b748c6108265f48968b7ad34b05bf06ad3be25b28603bbb1ae1": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact"
+    },
+    "9342c1ce744c4aac4a3b861655ff312e1c4215efa97d1780d733f4bf70c0edb3": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact: Q3_Layoffs_Confidential.pdf"
+    },
+    "6137b6b5695a007ef50ee7d57782e879434ee3a547ce7096010d8774b086ae0f": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact: Employee_Bonus_Plan.docx"
+    },
+    "7004b432867c4281e6e9ee6f8c9fd17683a477a714cd9ec100a40459f921812a": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact: Q1_Financials_Macro.xlsm"
+    },
+    "cce31b9a4682cebb0b4002b4ceb74f0b622c76573da9145ab76c2c5497ba2f25": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact: Product_Mockup.jpg"
+    },
+    "3614b2b9888dee682b334e0a740f5987e7b2e261c0e38b68f17bf58e96c797e8": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact: Urgent_Update.zip"
+    },
+    "816cb392f8db150b6c3ab9913e7655c8d129d39b7f86f214329f117e6992e4b6": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact: Employee_Bonus_Plan.docx"
+    },
+    "73b224fb7c28a976c4fd67390f4028dd92aa8a47287226ac72349c7e0d42d718": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact: Q1_Financials_Macro.xlsm"
+    },
+    "fb618fb63408c9e4bfbd62b871f00608c05cb8dd00776452a5443cbb5378402c": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact: Urgent_Update.zip"
+    },
+    "1154e5eabe10b742d056002cf29a512bfac8134350d8633e97d88fc00d528c95": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact: Employee_Bonus_Plan.docx"
+    },
+    "6f671caa49ce89fadd31bf205a358be9d43c7b046a07cd7aa7f1b79ef3bbf0a9": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact: Q1_Financials_Macro.xlsm"
+    },
+    "a3f9367fd25293e1e19722e5420ebb70eb26fc569347a9ceeaee3165fb38eb4d": {
+        "risk_level": "CRITICAL",
+        "campaign": "APT_SIMULATION",
+        "actor": "TEST_ACTOR",
+        "description": "Known malicious test artifact: Urgent_Update.zip"
+    },
+    "096a0a7925f4672edec8c4ef77026a907ea1dada688673451f46540be61e90bb": {
+        "risk_level": "CRITICAL",
+        "campaign": "TEST_SUITE",
+        "actor": "QA_BOT",
+        "description": "Known OpenAction PDF payload"
+    },
+    "3668ed4096420ee1a4f93c17aee0fbd6c8c79be40a560e9ba6e2a2740c504017": {
+        "risk_level": "CRITICAL",
+        "campaign": "TEST_SUITE",
+        "actor": "QA_BOT",
+        "description": "Known malicious PHP polyglot image"
+    }
+}

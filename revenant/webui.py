@@ -14,6 +14,7 @@ copy or staging folder is used.
 """
 
 import json
+import mimetypes
 import os
 import threading
 import time
@@ -22,10 +23,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 from . import TOOL_NAME, __version__
+from . import cdr_bridge
 from .acquire import AcquisitionError, acquire
 from .casefile import CaseFileError, extract_pdf_text, extract_terms, match_terms
 from .correlate import analyze
 from .discover import discover
+from .extract import extract_cached_files
 from .report import write_report
 from .timeutil import fmt
 
@@ -64,6 +67,8 @@ class Job:
         self.case_pdf_name = None
         self.case_text = None
         self.case_matches = None
+        self.files = None            # extracted recovered files (list), None until extracted
+        self.files_dir = None
 
     def elapsed(self):
         return (self.finished or time.monotonic()) - self.started
@@ -176,7 +181,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._bytes(PAGE.encode("utf-8"), "text/html; charset=utf-8")
         if path == "/api/config":
             return self._json({"out_dir": self.app["out_dir"], "usb": self.app["usb"],
-                               "tool": f"{TOOL_NAME} {__version__}"})
+                               "tool": f"{TOOL_NAME} {__version__}",
+                               "cdr": cdr_bridge.available()})
         if path == "/api/profiles":
             return self._profiles()
         if path == "/api/job":
@@ -196,6 +202,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._casefile(parse_qs(u.query))
         if u.path == "/api/casematch":
             return self._casematch(parse_qs(u.query))
+        if u.path == "/api/extractfiles":
+            return self._extractfiles(parse_qs(u.query))
+        if u.path == "/api/openfile":
+            return self._openfile(parse_qs(u.query))
         if u.path == "/api/report":
             return self._report(parse_qs(u.query))
         if u.path == "/api/quit":
@@ -313,6 +323,49 @@ class Handler(BaseHTTPRequestHandler):
                     "summary": {"terms": len(matches), "met": met,
                                 "unmet": len(matches) - met, "hits": total_hits}})
 
+    def _extractfiles(self, qs):
+        job = _JOBS.get(int(qs.get("id", [0])[0] or 0))
+        if not job or job.phase != "done":
+            return self._json({"error": "recover a profile first"}, 400)
+        if not job.include_cache:
+            return self._json({"error": "No disk cache was recovered. Run the recovery again "
+                                        "with ‘Disk cache’ ticked to pull out files."}, 400)
+        if job.files is None:
+            out_dir = os.path.join(job.case_dir, "recovered_files")
+            try:
+                job.files = extract_cached_files(os.path.join(job.case_dir, "evidence"), out_dir,
+                                                 log=lambda *a: None)
+            except Exception as e:
+                return self._json({"error": f"{e.__class__.__name__}: {e}"}, 500)
+            job.files_dir = out_dir
+            for f in job.files:
+                f["cdr_supported"] = cdr_bridge.supported(os.path.splitext(f["name"])[1])
+        self._json({"files": job.files, "cdr": cdr_bridge.available(),
+                    "count": len(job.files)})
+
+    def _openfile(self, qs):
+        job = _JOBS.get(int(qs.get("id", [0])[0] or 0))
+        if not job or job.files is None:
+            return self._json({"error": "extract the recovered files first"}, 400)
+        name = os.path.basename((self._body().get("name") or "").strip())
+        src = os.path.join(job.files_dir, name)
+        if not name or not os.path.isfile(src):
+            return self._json({"error": "no such file"}, 400)
+        if not cdr_bridge.available():
+            return self._json({"ok": False,
+                               "error": "CDR_Tech is not available, so files cannot be opened safely."})
+        dest = os.path.join(job.case_dir, "opened", name)
+        res = cdr_bridge.sanitize(src, dest)
+        if not res.get("ok"):
+            return self._json({"ok": False, "unsupported": res.get("unsupported", False),
+                               "error": res.get("error"), "threats": res.get("threats", [])})
+        if res.get("blocked"):
+            return self._json({"ok": True, "blocked": True, "status": "blocked",
+                               "threats": res.get("threats", []), "error": res.get("error")})
+        rel = os.path.relpath(dest, job.case_dir).replace(os.sep, "/")
+        self._json({"ok": True, "blocked": False, "status": res.get("status"),
+                    "threats": res.get("threats", []), "clean_url": f"/case/{job.id}/{rel}"})
+
     def _report(self, qs):
         job = _JOBS.get(int(qs.get("id", [0])[0] or 0))
         if not job or not job.case or not getattr(job, "_findings", None):
@@ -339,15 +392,24 @@ class Handler(BaseHTTPRequestHandler):
         target = os.path.realpath(os.path.join(base, parts[3]))
         if not target.startswith(base + os.sep) or not os.path.isfile(target):
             return self._json({"error": "not found"}, 404)
-        ctype = ("text/html; charset=utf-8" if target.endswith(".html")
-                 else "text/csv; charset=utf-8" if target.endswith(".csv")
-                 else "application/octet-stream")
+        if target.endswith(".csv"):
+            ctype = "text/csv; charset=utf-8"
+        else:
+            ctype = mimetypes.guess_type(target)[0] or "application/octet-stream"
+            if ctype.startswith("text/") and "charset" not in ctype:
+                ctype += "; charset=utf-8"
         with open(target, "rb") as f:
             data = f.read()
         download = bool(qs and qs.get("dl"))
         self.send_response(200)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
+        # Files served from the "opened" folder are sanitised recovered artifacts shown to the
+        # examiner. Lock them down so a preview cannot run scripts or reach the network.
+        if (base + os.sep + "opened" + os.sep) in (target + os.sep):
+            self.send_header("Content-Security-Policy",
+                             "default-src 'none'; img-src 'self' data:; "
+                             "style-src 'unsafe-inline'; font-src 'self' data:; media-src 'self' data:")
         if download:
             fname = _slug(os.path.basename(job.case_dir)) + "_" + os.path.basename(target)
             self.send_header("Content-Disposition", f'attachment; filename="{fname}"')
@@ -542,6 +604,24 @@ footer{max-width:980px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font
       <thead><tr><th>Status</th><th>Confidence</th><th>Last seen</th><th>Title</th><th>URL</th></tr></thead>
       <tbody id="resbody"></tbody>
     </table>
+
+    <div id="filesblock" class="hidden" style="margin-top:22px;border-top:1px solid var(--line);padding-top:16px">
+      <div class="small" style="margin-bottom:8px"><b>Recovered files</b>
+        <span class="muted">&mdash; pages, images and documents rebuilt from the cache. Each file is
+        cleaned by CDR_Tech before it opens, so active content (macros, scripts, hidden payloads) is removed first.</span></div>
+      <div class="row">
+        <button id="extractbtn" class="secondary">Extract recovered files</button>
+        <span class="muted small" id="filesmsg"></span>
+      </div>
+      <div id="filestablewrap" class="hidden" style="margin-top:12px">
+        <input type="text" id="filesearch" placeholder="Search recovered files&hellip;" style="width:100%;margin-bottom:2px">
+        <table>
+          <thead><tr><th>Type</th><th>File</th><th>Size</th><th>Source URL</th><th></th></tr></thead>
+          <tbody id="filesbody"></tbody>
+        </table>
+      </div>
+      <div class="err hidden" id="fileerr"></div>
+    </div>
   </section>
 
   <section class="card hidden" id="casecard">
@@ -584,6 +664,9 @@ footer{max-width:980px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font
 <script>
 const $ = s => document.querySelector(s);
 let PROFILES = [], SEL = null, JOB = null, ROWS = [], POLL = null, REPORT_URL = null;
+let FILES = [], CDR_OK = false;
+function fsize(n){ n=n||0; if(n<1024) return n+" B"; if(n<1048576) return (n/1024).toFixed(0)+" KB"; return (n/1048576).toFixed(1)+" MB"; }
+function ftype(ct){ return ((ct||"").split("/")[1]||(ct||"").split("/")[0]||"file").split(";")[0].toUpperCase().slice(0,8); }
 
 function esc(s){return (s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function mmss(s){s=Math.round(s||0);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
@@ -683,6 +766,13 @@ async function showResults(s){
   $("#recover").disabled = false;
   $("#rescard").classList.remove("hidden");
   renderRows();
+  // reset + reveal the recovered-files block (only when the disk cache was recovered)
+  FILES = []; $("#filestablewrap").classList.add("hidden"); $("#fileerr").classList.add("hidden");
+  $("#filesmsg").textContent = ""; $("#extractbtn").disabled = false;
+  $("#extractbtn").textContent = "Extract recovered files";
+  $("#filesblock").classList.toggle("hidden", !s.include_cache);
+  if(s.include_cache && !CDR_OK)
+    $("#filesmsg").textContent = "CDR_Tech not found — files can be extracted but not opened safely.";
   // reset + reveal the case-file step for this new recovery
   TERMS = []; $("#termwrap").classList.add("hidden"); $("#casereswrap").classList.add("hidden");
   $("#casemsg").textContent = ""; $("#pdffile").value = "";
@@ -742,6 +832,61 @@ $("#savecsv").onclick = async () => {
   if(url) download(url.replace(/report\.html$/,"recovered_urls.csv")+"?dl=1",
     "Recovered URLs saved as a spreadsheet (.csv) to your Downloads folder.");
 };
+
+// ---- Recovered files (open via CDR_Tech) ----
+$("#extractbtn").onclick = async () => {
+  $("#extractbtn").disabled = true; $("#extractbtn").textContent = "Extracting…";
+  $("#fileerr").classList.add("hidden");
+  const d = await jpost("/api/extractfiles?id="+JOB, {});
+  $("#extractbtn").textContent = "Re-extract";
+  $("#extractbtn").disabled = false;
+  if(d.error){ $("#fileerr").textContent = d.error; $("#fileerr").classList.remove("hidden"); return; }
+  FILES = d.files || []; CDR_OK = !!d.cdr;
+  $("#filesmsg").textContent = FILES.length
+    ? (FILES.length.toLocaleString()+" file"+(FILES.length===1?"":"s")+" recovered from the cache"
+       + (CDR_OK ? "" : " — CDR_Tech not found, opening is disabled"))
+    : "No openable files were found in the cache.";
+  $("#filestablewrap").classList.toggle("hidden", !FILES.length);
+  renderFiles();
+};
+function renderFiles(){
+  const q = ($("#filesearch").value||"").trim().toLowerCase();
+  let rows = FILES;
+  if(q) rows = rows.filter(f=>(f.name+" "+f.url+" "+f.title).toLowerCase().includes(q));
+  const CAP = 500, shown = rows.slice(0,CAP);
+  $("#filesbody").innerHTML = shown.map((f,i)=>{
+    const gi = FILES.indexOf(f);
+    const canOpen = CDR_OK && f.cdr_supported;
+    const btn = canOpen
+      ? '<button class="link" data-open="'+gi+'">Open safely</button>'
+      : '<span class="muted small" title="CDR_Tech cannot sanitise this type">'+(CDR_OK?'not supported':'unavailable')+'</span>';
+    return '<tr><td class="muted small nowrap">'+esc(ftype(f.content_type))+'</td>'+
+      '<td>'+esc(f.name)+'<div class="muted small" data-st="'+gi+'"></div></td>'+
+      '<td class="muted small nowrap">'+fsize(f.size)+'</td>'+
+      '<td class="urlcell" title="'+esc(f.url)+'">'+esc(f.url)+'</td>'+
+      '<td class="nowrap">'+btn+'</td></tr>';
+  }).join("");
+  $("#filesbody").querySelectorAll("button[data-open]").forEach(b=>{
+    b.onclick = ()=>openFile(+b.dataset.open, b);
+  });
+}
+$("#filesearch").oninput = renderFiles;
+async function openFile(i, btn){
+  const f = FILES[i]; if(!f) return;
+  const st = document.querySelector('[data-st="'+i+'"]');
+  btn.disabled = true; btn.textContent = "Cleaning…"; if(st) st.textContent = "";
+  const d = await jpost("/api/openfile?id="+JOB, {name: f.name});
+  btn.disabled = false; btn.textContent = "Open safely";
+  if(!d.ok){ if(st){ st.innerHTML='<span class="found" style="color:var(--del)">'+esc(d.error||"could not open")+'</span>'; } return; }
+  const n = (d.threats||[]).length;
+  const tnote = n ? (n+" threat"+(n===1?"":"s")+" removed") : "no threats found";
+  if(d.blocked){
+    if(st) st.innerHTML = '<span style="color:var(--del)">Blocked by CDR_Tech — dangerous content ('+esc(tnote)+')</span>';
+    return;
+  }
+  if(st) st.innerHTML = '<span class="found">Cleaned ('+esc(tnote)+')</span> — opened in a new tab';
+  window.open(d.clean_url, "_blank");
+}
 
 // ---- Case file (step 5) ----
 let TERMS = [];
@@ -825,7 +970,9 @@ function renderCaseResults(d){
 (async ()=>{ // show where recovered cases are saved
   try{ const d = await jget("/api/config");
     $("#where").textContent = "Recovered cases are saved to: "+d.out_dir;
-    $("#foot").textContent = d.tool+" — running locally on this computer. Nothing is uploaded.";
+    CDR_OK = !!d.cdr;
+    $("#foot").textContent = d.tool+" — running locally on this computer. Nothing is uploaded."
+      + (d.cdr ? " CDR_Tech sanitiser connected." : "");
   }catch(e){}
 })();
 </script>

@@ -9,6 +9,15 @@
 /dist/
 *.zip
 
+# --- CDR_Tech runtime / generated data (recreated on run; never commit) ---
+/cdr_tech/uploads/*
+/cdr_tech/outputs/*
+/cdr_tech/quarantine/*
+/cdr_tech/reports/*
+/cdr_tech/core/cdr_database.db
+# Deliberately-crafted malicious test samples - kept out of this public repo
+/cdr_tech/datasets/
+
 # --- Python ---
 __pycache__/
 *.py[cod]
